@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="description" content="Certificate viewing portal">
+<title>Certificate Viewer | Thato Maphakula</title>
+<style>
+:root{color-scheme:dark;--bg:#080e19;--panel:#111c2d;--line:#27374e;--text:#edf4ff;--muted:#a5b4c9;--blue:#5ba4ff;--purple:#a78bfa}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#182b4c 0,transparent 45%),var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}.wrap{width:min(1100px,94%);margin:auto}header{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:1px solid #ffffff12}a{color:var(--blue)}.logo{font-weight:900;letter-spacing:.12em;text-decoration:none;color:inherit}.logo b{color:var(--blue)}main{padding:30px 0}.eyebrow{color:var(--blue);font-size:.75rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}h1{margin:8px 0;font-size:clamp(1.8rem,4vw,2.8rem)}.muted{color:var(--muted)}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.btn{border:1px solid var(--line);background:#16253b;color:var(--text);padding:10px 15px;border-radius:10px;text-decoration:none;cursor:pointer}.btn:hover{border-color:var(--blue)}.frame-wrap{position:relative;min-height:65vh;background:#0d1725;border:1px solid var(--line);border-radius:16px;overflow:hidden}.frame-wrap iframe{display:block;width:100%;height:72vh;border:0;background:#fff}.wm{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr);opacity:.26;user-select:none}.wm span{display:flex;align-items:center;justify-content:center;transform:rotate(-28deg);font-size:clamp(11px,1.4vw,17px);font-weight:800;color:#16243b;text-shadow:0 1px 1px #fff;white-space:nowrap}.privacy{position:absolute;inset:0;z-index:5;display:none;align-items:center;justify-content:center;text-align:center;padding:24px;background:#080e19eF;backdrop-filter:blur(24px);font-weight:800}.privacy.show{display:flex}.notice{font-size:.85rem;color:var(--muted);margin-top:12px}.empty{padding:40px;text-align:center}.footer{padding:22px 0;color:var(--muted);font-size:.85rem}
+@media(max-width:650px){.frame-wrap iframe{height:70vh}.wm{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(5,1fr)}}
+</style>
+</head>
+<body><div class="wrap">
+<header><a class="logo" href="./index.html">THATO<b>.</b></a><a href="./index.html">Back to portfolio</a></header>
+<main>
+<div class="eyebrow">Credential access</div><h1 id="title">Certificate viewer</h1><p id="subtitle" class="muted">View a credential in this protected viewing experience.</p>
+<div class="toolbar"><button class="btn" id="back">← Certificates</button><button class="btn" id="reload">Reload viewer</button></div>
+<div class="frame-wrap" id="stage">
+<div class="empty" id="empty"><h2>Certificate not configured yet</h2><p class="muted">The certificate file URL will be connected here after the Cloudflare upload.</p></div>
+<iframe id="doc" title="Certificate document" hidden referrerpolicy="no-referrer" sandbox="allow-same-origin allow-scripts"></iframe>
+<div class="wm" id="watermark" aria-hidden="true"></div>
+<div class="privacy" id="privacy">Viewing paused for privacy.<br>Return to this tab to continue.</div>
+</div>
+<p class="notice">Privacy features are best-effort. Browsers do not provide reliable universal screenshot or screen-recording detection. Watermarks discourage redistribution; they cannot prevent copying.</p>
+</main><div class="footer">© 2026 Thato Maphakula · Credential viewer</div></div>
+<script>
+/* Set each certificate's Cloudflare URL here after upload.
+   Example: url: "https://your-custom-domain.example/certificates/fnb.pdf"
+   Use an R2 public custom domain or a Worker that issues short-lived access URLs.
+   Do not put secret API keys or permanent credentials in this file. */
+const CERTIFICATES = {
+  "microsoft": { title: "Microsoft Digital Literacy — Yenza Izinto", url: "" },
+  "huawei": { title: "Huawei ICT Academy — Overview of AI", url: "" },
+  "fnb": { title: "FNB App Academy — Full Stack Development", url: "" },
+  "wethinkcode": { title: "WeThinkCode_ — SEF Digital Inclusion & Work Readiness", url: "" },
+  "fetsi": { title: "FETSI Digital Futures Summit — Volunteer Participation", url: "" }
+};
+const id = decodeURIComponent(location.hash.slice(1)).toLowerCase();
+const item = CERTIFICATES[id];
+const title = document.getElementById("title"), subtitle = document.getElementById("subtitle");
+const doc = document.getElementById("doc"), empty = document.getElementById("empty"), privacy = document.getElementById("privacy");
+if(item){ title.textContent=item.title; document.title=item.title+" | Certificate Viewer"; }
+const makeWatermark=()=> {
+ const wm=document.getElementById("watermark"); wm.replaceChildren();
+ const label="THATO MAPHAKULA • PORTFOLIO COPY";
+ for(let i=0;i<12;i++){const s=document.createElement("span");s.textContent=label;wm.appendChild(s);}
+};
+makeWatermark();
+if(item && item.url && /^https:\/\//i.test(item.url)){
+ doc.src=item.url;doc.hidden=false;empty.hidden=true;
+ subtitle.textContent="Credential preview with visible portfolio watermark.";
+}else{
+ empty.hidden=false;
+ if(!item) empty.innerHTML="<h2>Unknown certificate</h2><p class='muted'>Please return to the portfolio and choose a listed credential.</p>";
+}
+document.getElementById("back").onclick=()=>location.href="./index.html#certificates";
+document.getElementById("reload").onclick=()=>{if(doc.src)doc.src=doc.src;};
+document.addEventListener("visibilitychange",()=>{privacy.classList.toggle("show",document.hidden);});
+window.addEventListener("blur",()=>{privacy.classList.add("show");});
+window.addEventListener("focus",()=>{if(!document.hidden)privacy.classList.remove("show");});
+document.addEventListener("contextmenu",e=>e.preventDefault());
+document.addEventListener("keydown",e=>{
+ if((e.ctrlKey||e.metaKey)&&["s","p","u"].includes(e.key.toLowerCase()))e.preventDefault();
+});
+window.addEventListener("beforeprint",()=>privacy.classList.add("show"));
+window.addEventListener("afterprint",()=>privacy.classList.remove("show"));
+</script>
+</body></html>
