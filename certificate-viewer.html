@@ -1,68 +1,67 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="no-referrer"><meta name="description" content="Certificate viewing portal">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer"><meta name="description" content="Mobile-friendly certificate viewer">
 <title>Certificate Viewer | Thato Maphakula</title>
 <style>
-:root{color-scheme:dark;--bg:#080e19;--panel:#111c2d;--line:#27374e;--text:#edf4ff;--muted:#a5b4c9;--blue:#5ba4ff;--purple:#a78bfa}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#182b4c 0,transparent 45%),var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}.wrap{width:min(1100px,94%);margin:auto}header{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:1px solid #ffffff12}a{color:var(--blue)}.logo{font-weight:900;letter-spacing:.12em;text-decoration:none;color:inherit}.logo b{color:var(--blue)}main{padding:30px 0}.eyebrow{color:var(--blue);font-size:.75rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}h1{margin:8px 0;font-size:clamp(1.8rem,4vw,2.8rem)}.muted{color:var(--muted)}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.btn{border:1px solid var(--line);background:#16253b;color:var(--text);padding:10px 15px;border-radius:10px;text-decoration:none;cursor:pointer}.btn:hover{border-color:var(--blue)}.frame-wrap{position:relative;min-height:65vh;background:#0d1725;border:1px solid var(--line);border-radius:16px;overflow:hidden}.frame-wrap iframe{display:block;width:100%;height:72vh;border:0;background:#fff}.wm{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr);opacity:.26;user-select:none}.wm span{display:flex;align-items:center;justify-content:center;transform:rotate(-28deg);font-size:clamp(11px,1.4vw,17px);font-weight:800;color:#16243b;text-shadow:0 1px 1px #fff;white-space:nowrap}.privacy{position:absolute;inset:0;z-index:5;display:none;align-items:center;justify-content:center;text-align:center;padding:24px;background:#080e19eF;backdrop-filter:blur(24px);font-weight:800}.privacy.show{display:flex}.notice{font-size:.85rem;color:var(--muted);margin-top:12px}.empty{padding:40px;text-align:center}.footer{padding:22px 0;color:var(--muted);font-size:.85rem}
-@media(max-width:650px){.frame-wrap iframe{height:70vh}.wm{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(5,1fr)}}
+:root{color-scheme:dark;--bg:#080e19;--panel:#111c2d;--line:#27374e;--text:#edf4ff;--muted:#a5b4c9;--blue:#5ba4ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#182b4c 0,transparent 45%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}.wrap{width:min(1100px,94%);margin:auto}header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;border-bottom:1px solid #ffffff12}a{color:var(--blue)}.logo{font-weight:900;letter-spacing:.12em;text-decoration:none;color:inherit;white-space:nowrap}.logo b{color:var(--blue)}main{padding:22px 0}.eyebrow{color:var(--blue);font-size:.75rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}h1{margin:8px 0;font-size:clamp(1.45rem,4vw,2.5rem);line-height:1.2}.muted{color:var(--muted)}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.btn{border:1px solid var(--line);background:#16253b;color:var(--text);padding:10px 13px;border-radius:10px;text-decoration:none;cursor:pointer;font:inherit;min-height:42px}.btn:hover,.btn:focus-visible{border-color:var(--blue)}.btn:disabled{opacity:.4;cursor:not-allowed}.viewer{position:relative;background:#0d1725;border:1px solid var(--line);border-radius:14px;overflow:hidden;min-height:55vh}.pdf-toolbar{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:10px;background:#111c2d;border-bottom:1px solid var(--line)}.counter{font-size:.9rem;color:var(--muted);min-width:86px;text-align:center}.page-wrap{position:relative;display:flex;justify-content:center;align-items:flex-start;padding:12px;overflow:auto;max-height:78vh;touch-action:pan-x pan-y}.page-wrap canvas{display:block;background:white;max-width:100%;height:auto;box-shadow:0 8px 30px #0006}.image-preview{display:block;max-width:100%;max-height:78vh;object-fit:contain;margin:auto}.wm{position:absolute;inset:12px;pointer-events:none;z-index:3;overflow:hidden;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr);opacity:.22;user-select:none}.wm span{display:flex;align-items:center;justify-content:center;transform:rotate(-28deg);font-size:clamp(9px,1.4vw,15px);font-weight:900;color:#16243b;text-shadow:0 1px 1px #fff;white-space:nowrap}.status{padding:28px 18px;text-align:center;color:var(--muted)}.status h2{color:var(--text);font-size:1.2rem}.privacy{position:fixed;inset:0;z-index:9;display:none;align-items:center;justify-content:center;text-align:center;padding:24px;background:#080e19ed;backdrop-filter:blur(20px);font-weight:800}.privacy.show{display:flex}.notice{font-size:.8rem;color:var(--muted);margin-top:12px}.footer{padding:20px 0;color:var(--muted);font-size:.85rem}
+@media(max-width:600px){.wrap{width:96%}header{padding:12px 0}header>a:last-child{font-size:.85rem}main{padding:16px 0}.toolbar{gap:6px}.btn{padding:9px 11px;font-size:.9rem}.page-wrap{padding:6px;max-height:75vh}.wm{inset:6px;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(5,1fr)}.pdf-toolbar{gap:5px;padding:8px}.counter{min-width:68px;font-size:.8rem}}
 </style>
 </head>
 <body><div class="wrap">
-<header><a class="logo" href="./index.html">THATO<b>.</b></a><a href="./index.html">Back to portfolio</a></header>
-<main>
-<div class="eyebrow">Credential access</div><h1 id="title">Certificate viewer</h1><p id="subtitle" class="muted">View a credential in this protected viewing experience.</p>
-<div class="toolbar"><button class="btn" id="back">← Certificates</button><button class="btn" id="reload">Reload viewer</button></div>
-<div class="frame-wrap" id="stage">
-<div class="empty" id="empty"><h2>Certificate not configured yet</h2><p class="muted">The certificate file URL will be connected here after the Cloudflare upload.</p></div>
-<iframe id="doc" title="Certificate document" hidden referrerpolicy="no-referrer" sandbox="allow-same-origin allow-scripts"></iframe>
-<div class="wm" id="watermark" aria-hidden="true"></div>
-<div class="privacy" id="privacy">Viewing paused for privacy.<br>Return to this tab to continue.</div>
+<header><a class="logo" href="./index.html">THATO<b>.</b></a><a href="./index.html#certificates">Back to portfolio</a></header>
+<main><div class="eyebrow">Credential access</div><h1 id="title">Certificate viewer</h1><p id="subtitle" class="muted">View a credential in a responsive preview.</p>
+<div class="toolbar"><button class="btn" id="back">← Certificates</button><button class="btn" id="reload">Reload preview</button></div>
+<div class="viewer" id="viewer">
+<div class="status" id="status"><h2>Loading certificate…</h2><p>Please wait.</p></div>
+<div id="pdfControls" class="pdf-toolbar" hidden>
+<button class="btn" id="prev" aria-label="Previous page">← Prev</button><span class="counter" id="counter">Page 1 / 1</span><button class="btn" id="next" aria-label="Next page">Next →</button>
+<button class="btn" id="zoomOut" aria-label="Zoom out">−</button><span class="counter" id="zoomLabel">Fit</span><button class="btn" id="zoomIn" aria-label="Zoom in">+</button><button class="btn" id="fit">Fit width</button>
 </div>
-<p class="notice">Privacy features are best-effort. Browsers do not provide reliable universal screenshot or screen-recording detection. Watermarks discourage redistribution; they cannot prevent copying.</p>
-</main><div class="footer">© 2026 Thato Maphakula · Credential viewer</div></div>
+<div class="page-wrap" id="pageWrap" hidden><canvas id="pdfCanvas" aria-label="PDF certificate page"></canvas><img id="imagePreview" class="image-preview" alt="Certificate image" hidden><div class="wm" id="watermark" aria-hidden="true"></div></div>
+</div>
+<p class="notice">A visible watermark helps discourage redistribution. Browser screenshot and recording prevention cannot be guaranteed. This viewer does not offer a download button.</p>
+</main><footer class="footer">© 2026 Thato Maphakula · Portfolio</footer></div>
+<div class="privacy" id="privacy">Preview paused for privacy.<br>Return to this tab to continue.</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
-/* Set each certificate's Cloudflare URL here after upload.
-   Example: url: "https://your-custom-domain.example/certificates/fnb.pdf"
-   Use an R2 public custom domain or a Worker that issues short-lived access URLs.
-   Do not put secret API keys or permanent credentials in this file. */
-const CERTIFICATES = {
-  "microsoft": { title: "Microsoft Digital Literacy — Yenza Izinto", url: "https://pub-851876ef4f6842d2b4a22f43e4976123.r2.dev/CamScanner%202026-12-28%2014.10.jpg" },
-  "huawei": { title: "Huawei ICT Academy — Overview of AI", url: "https://pub-851876ef4f6842d2b4a22f43e4976123.r2.dev/Overview%20of%20AI.png" },
-  "fnb": { title: "FNB App Academy — Full Stack Development", url: "https://pub-851876ef4f6842d2b4a22f43e4976123.r2.dev/Thato-2-687D00EEA5F10-2025-07-20-16-45-02.pdf" },
-  "wethinkcode": { title: "WeThinkCode_ — SEF Digital Inclusion & Work Readiness", url: "https://pub-851876ef4f6842d2b4a22f43e4976123.r2.dev/THAto.pdf" },
-  "fetsi": { title: "FETSI Digital Futures Summit — Volunteer Participation", url: "" }
+const CERTIFICATES={
+ "microsoft":{title:"Microsoft Digital Literacy — Yenza Izinto",url:"https://pub-851876ef4f6842d2b4a22f43e4976123.r2.dev/CamScanner%202026-12-28%2014.10.jpg"},
+ "huawei":{title:"Huawei ICT Academy — Overview of AI",url:"https://pub-851876ef4f6842d2b4a22f43e4976123.r2.dev/Overview%20of%20AI.png"},
+ "fnb":{title:"FNB App Academy — Full Stack Development",url:"https://pub-851876ef4f6842d2b4a22f43e4976123.r2.dev/Thato-2-687D00EEA5F10-2025-07-20-16-45-02.pdf"},
+ "wethinkcode":{title:"WeThinkCode_ — SEF Digital Inclusion & Work Readiness",url:"https://pub-851876ef4f6842d2b4a22f43e4976123.r2.dev/THAto.pdf"},
+ "fetsi":{title:"FETSI Digital Futures Summit — Volunteer Participation",url:""}
 };
-const id = decodeURIComponent(location.hash.slice(1)).toLowerCase();
-const item = CERTIFICATES[id];
-const title = document.getElementById("title"), subtitle = document.getElementById("subtitle");
-const doc = document.getElementById("doc"), empty = document.getElementById("empty"), privacy = document.getElementById("privacy");
-if(item){ title.textContent=item.title; document.title=item.title+" | Certificate Viewer"; }
-const makeWatermark=()=> {
- const wm=document.getElementById("watermark"); wm.replaceChildren();
- const label="THATO MAPHAKULA • PORTFOLIO COPY";
- for(let i=0;i<12;i++){const s=document.createElement("span");s.textContent=label;wm.appendChild(s);}
-};
-makeWatermark();
-if(item && item.url && /^https:\/\//i.test(item.url)){
- doc.src=item.url;doc.hidden=false;empty.hidden=true;
- subtitle.textContent="Credential preview with visible portfolio watermark.";
-}else{
- empty.hidden=false;
- if(!item) empty.innerHTML="<h2>Unknown certificate</h2><p class='muted'>Please return to the portfolio and choose a listed credential.</p>";
+const id=decodeURIComponent(location.hash.slice(1)).toLowerCase(),item=CERTIFICATES[id];
+const titleEl=document.getElementById("title"),subtitle=document.getElementById("subtitle"),status=document.getElementById("status"),pageWrap=document.getElementById("pageWrap"),canvas=document.getElementById("pdfCanvas"),imagePreview=document.getElementById("imagePreview"),controls=document.getElementById("pdfControls"),counter=document.getElementById("counter"),zoomLabel=document.getElementById("zoomLabel"),privacy=document.getElementById("privacy");
+let pdfDoc=null,pageNum=1,scaleMode="fit",fixedScale=1,renderTask=null;
+if(item){titleEl.textContent=item.title;document.title=item.title+" | Certificate Viewer";}
+const wm=document.getElementById("watermark");for(let i=0;i<12;i++){const span=document.createElement("span");span.textContent="THATO MAPHAKULA • PORTFOLIO COPY";wm.appendChild(span);}
+function showError(message,detail){status.hidden=false;status.innerHTML="";const h=document.createElement("h2");h.textContent=message;const p=document.createElement("p");p.textContent=detail;status.append(h,p);}
+function updateControls(){counter.textContent="Page "+pageNum+" / "+pdfDoc.numPages;document.getElementById("prev").disabled=pageNum<=1;document.getElementById("next").disabled=pageNum>=pdfDoc.numPages;zoomLabel.textContent=scaleMode==="fit"?"Fit":Math.round(fixedScale*100)+"%";}
+async function renderPage(){if(!pdfDoc)return;if(renderTask){try{renderTask.cancel()}catch(e){}}const page=await pdfDoc.getPage(pageNum);const base=page.getViewport({scale:1});const available=Math.max(220,pageWrap.clientWidth-24);const scale=scaleMode==="fit"?Math.min(available/base.width,2.5):fixedScale;const viewport=page.getViewport({scale});const dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.floor(viewport.width*dpr);canvas.height=Math.floor(viewport.height*dpr);canvas.style.width=viewport.width+"px";canvas.style.height=viewport.height+"px";const ctx=canvas.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);renderTask=page.render({canvasContext:ctx,viewport});try{await renderTask.promise}catch(e){if(e.name!=="RenderingCancelledException")throw e;}updateControls();}
+async function loadCertificate(){status.hidden=false;pageWrap.hidden=true;controls.hidden=true;imagePreview.hidden=true;canvas.hidden=false;pdfDoc=null;
+ if(!item||!item.url){showError("Certificate not configured","This certificate does not have a file URL connected yet.");return;}
+ const ext=item.url.split("?")[0].toLowerCase();
+ if(/\.(png|jpe?g|webp)$/i.test(ext)){imagePreview.onload=()=>{status.hidden=true;pageWrap.hidden=false;controls.hidden=true;};imagePreview.onerror=()=>showError("Image could not be loaded","Check the public Cloudflare R2 object URL and access settings.");imagePreview.src=item.url;return;}
+ if(!/\.pdf$/i.test(ext)){showError("Unsupported file type","This viewer supports PDF and common image files.");return;}
+ if(!window.pdfjsLib){showError("PDF viewer library failed to load","Check your internet connection and reload. The PDF.js viewer library is hosted on a CDN.");return;}
+ pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+ try{pdfDoc=await pdfjsLib.getDocument({url:item.url}).promise;pageNum=1;scaleMode="fit";fixedScale=1;status.hidden=true;pageWrap.hidden=false;controls.hidden=false;await renderPage();subtitle.textContent="PDF preview · use page and zoom controls · optimized for mobile.";}
+ catch(err){showError("PDF could not be displayed","This may be an R2 CORS setting. In Cloudflare R2 bucket Settings → CORS, allow GET from your portfolio site origin (and localhost for testing), then reload. Details: "+(err.message||"PDF load error"));}
 }
+document.getElementById("prev").onclick=()=>{if(pageNum>1){pageNum--;renderPage().catch(e=>showError("Page render failed",e.message));}};
+document.getElementById("next").onclick=()=>{if(pdfDoc&&pageNum<pdfDoc.numPages){pageNum++;renderPage().catch(e=>showError("Page render failed",e.message));}};
+document.getElementById("zoomOut").onclick=()=>{scaleMode="fixed";fixedScale=Math.max(.5,(scaleMode==="fit"?1:fixedScale)-.15);renderPage().catch(e=>showError("Zoom failed",e.message));};
+document.getElementById("zoomIn").onclick=()=>{scaleMode="fixed";fixedScale=Math.min(3,fixedScale+.15);renderPage().catch(e=>showError("Zoom failed",e.message));};
+document.getElementById("fit").onclick=()=>{scaleMode="fit";renderPage().catch(e=>showError("Fit failed",e.message));};
 document.getElementById("back").onclick=()=>location.href="./index.html#certificates";
-document.getElementById("reload").onclick=()=>{if(doc.src)doc.src=doc.src;};
-document.addEventListener("visibilitychange",()=>{privacy.classList.toggle("show",document.hidden);});
-window.addEventListener("blur",()=>{privacy.classList.add("show");});
-window.addEventListener("focus",()=>{if(!document.hidden)privacy.classList.remove("show");});
-document.addEventListener("contextmenu",e=>e.preventDefault());
-document.addEventListener("keydown",e=>{
- if((e.ctrlKey||e.metaKey)&&["s","p","u"].includes(e.key.toLowerCase()))e.preventDefault();
-});
-window.addEventListener("beforeprint",()=>privacy.classList.add("show"));
-window.addEventListener("afterprint",()=>privacy.classList.remove("show"));
-</script>
-</body></html>
+document.getElementById("reload").onclick=()=>{if(imagePreview.src)imagePreview.src="";loadCertificate();};
+let resizeTimer;window.addEventListener("resize",()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(pdfDoc&&scaleMode==="fit")renderPage().catch(()=>{});},180);});
+document.addEventListener("visibilitychange",()=>privacy.classList.toggle("show",document.hidden));
+window.addEventListener("blur",()=>privacy.classList.add("show"));window.addEventListener("focus",()=>{if(!document.hidden)privacy.classList.remove("show");});
+document.addEventListener("contextmenu",e=>e.preventDefault());document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&["s","p","u"].includes(e.key.toLowerCase()))e.preventDefault();});
+if(!item)showError("Unknown certificate","Return to the portfolio and select a certificate card.");else loadCertificate();
+</script></body></html>
